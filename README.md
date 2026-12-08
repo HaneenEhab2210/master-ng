@@ -1,4 +1,4 @@
-. Projects built with vanilla JavaScript can feel slower than projects built with frameworks, because every navigation refreshes the whole page. 
+1. Projects built with vanilla JavaScript can feel slower than projects built with frameworks, because every navigation refreshes the whole page. 
 A framework project, on the other hand, is a **Single Page Application (SPA)**. On the first request (the domain name), the browser gets the full website,
 except when you use lazy loading (we will cover it later).
 
