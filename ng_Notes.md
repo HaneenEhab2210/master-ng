@@ -1,5 +1,5 @@
 1. Projects built with vanilla JavaScript can feel slower than projects built with frameworks, because every navigation refreshes the whole page. 
-A framework project, on the other hand, is a **Single Page Application (SPA)**. On the first request (the domain name), the browser gets the full website,
+A framework project, on the other hand, is a **Single Page Application (SPA)**. which is the index.html ,On the first request (the domain name), the browser gets the full website,
 except when you use lazy loading (we will cover it later).
 
   ```bash
@@ -10,7 +10,12 @@ except when you use lazy loading (we will cover it later).
       Note: framework i write my code in it and it has it's structure (it provides the main pakages that run the project) while the libraray i use it       in my code
       Note: Angular works in MVC architectural pattern (v) html , css  (c) controller ts , model (interfaces 3la 4kl 2l data 2li rag3ali
       Note: if u want to work with modules then when u create a project writ ng new x --no-standalone
+      Note: main.ts is the entry point  the first component that angular will start with 
   ```
+
+```bash
+ in ngmodule the decorator contains declarations u will put in it all the components that will be in this module , imports put in it all modules that u gonna use it in this module/component , providers[] put in it services that i'm gonna use it in this module , bootstrap [appcomponnet] put in it the first component that will gonna showed in this module 
+```
 3. To work with Angular, we have to install the `@angular/cli` package, which we use to create and run Angular projects. We install it with `npm` (Node Package Manager), a registry that contains all packages in all their versions.
 
    ```bash
@@ -116,7 +121,7 @@ files will be saved)
     <app-footer></app-footer>
     ```
 
-21. `@x`: the word after the `@` is called a **decorator**, like `@Component`, `@NgModule`, and `@Injectable`.
+21. `@x`: the word after the `@` is called a **decorator** (meta data), like `@Component`, `@NgModule`, and `@Injectable`.
 
 22. In the `.ts` file, instead of `templateUrl` we can write `template:` and put the HTML between quotes `''`. The class that comes immediately after `@Component` is the component.
 
