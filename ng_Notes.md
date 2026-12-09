@@ -63,7 +63,7 @@ except when you use lazy loading (we will cover it later).
 
 11. The building unit of Angular is the **component**.
 
-9. To run Angular commands such as `ng serve`, we must be inside the Angular application folder, not its parent folder. We can also open VS Code directly from the application folder.
+9. To run Angular commands such as `ng serve`, we must be inside the Angular application folder, not its parent folder. We can also open VS Code directly from the application folder. (we use ng serve command bec we need compiler to convert from ts to js (compilation))
 
    To go from the parent folder into a child folder, use `cd` with the child folder name. To go back to the parent, use `cd ../` (each `../` goes up one level to the parent).
 
