@@ -78,7 +78,9 @@ except when you use lazy loading (we will cover it later).
       - `devDependencies`: the packages used only in development, not in production, such as the TypeScript compiler and package (the browser understands JavaScript only,
          so TypeScript must be compiled).
       -`package-lock.json`: if i deleted then the libraries and packages will install (npm install) in the latest version :)
-      -`tsconfig`: configuration for typescript like compiler options , compiler on save (`outDir`: Specifies where the compiled JavaScript files will be saved)
+      -`tsconfig.json`: configuration for typescript like compiler options , compiler on save (`outDir`: Specifies where the compiled JavaScript
+files will be saved)
+      -`tsconfig.app.json`: configuration of typescript but in my project not general like ts config.json
       - `scripts`: shortcuts for commands. For example, we can write `npm start` instead of `ng serve`.
 
 11. `index.html`: the best practice is to keep only the `<app-root>` tag inside it.
