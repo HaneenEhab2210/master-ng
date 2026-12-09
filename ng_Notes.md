@@ -2,11 +2,13 @@
 A framework project, on the other hand, is a **Single Page Application (SPA)**. On the first request (the domain name), the browser gets the full website,
 except when you use lazy loading (we will cover it later).
 
+```bash
 Note: client side (browser html , css , js) server side (.net .. etc) communication between them via request and responce
 Note: request parts- method , url , headers (authorization , content type) , body , query parameters , route parameters 
 Note: response parts - status code , body , headers 
 Note: serverless means project without backend backend will be on firebase it will handle authuntication and all of that
-
+Note: framework i write my code in it and it has it's structure (it provides the main pakages that run the project) while the libraray i use it in my code 
+```
 3. To work with Angular, we have to install the `@angular/cli` package, which we use to create and run Angular projects. We install it with `npm` (Node Package Manager), a registry that contains all packages in all their versions.
 
    ```bash
