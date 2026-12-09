@@ -2,52 +2,57 @@
 A framework project, on the other hand, is a **Single Page Application (SPA)**. On the first request (the domain name), the browser gets the full website,
 except when you use lazy loading (we will cover it later).
 
-2. To work with Angular, we have to install the `@angular/cli` package, which we use to create and run Angular projects. We install it with `npm` (Node Package Manager), a registry that contains all packages in all their versions.
+Note: client side (browser html , css , js) server side (.net .. etc) communication between them via request and responce
+Note: request parts- method , url , headers (authorization , content type) , body , query parameters , route parameters 
+Note: response parts - status code , body , headers 
+Note: serverless means project without backend backend will be on firebase it will handle authuntication and all of that
+
+3. To work with Angular, we have to install the `@angular/cli` package, which we use to create and run Angular projects. We install it with `npm` (Node Package Manager), a registry that contains all packages in all their versions.
 
    ```bash
    npm install -g @angular/cli
    ```
 
-3. To install a package, we can download its files, use a CDN link, or use `npm`. To use `npm`, we have to install **Node.js** first.
+4. To install a package, we can download its files, use a CDN link, or use `npm`. To use `npm`, we have to install **Node.js** first.
 
    ```text
    Angular CLI -> npm -> Node.js
    ```
 
-4. We use `npm` so we don't have to upload all the packages to GitHub. When someone downloads the project, they just run `npm install`, and it installs all the packages with the same versions we used.
+5. We use `npm` so we don't have to upload all the packages to GitHub. When someone downloads the project, they just run `npm install`, and it installs all the packages with the same versions we used.
 
    ```bash
    npm install
    ```
 
-5. To check that Node.js and `npm` are installed, run:
+6. To check that Node.js and `npm` are installed, run:
 
    ```bash
    node -v
    npm -v
    ```
 
-6. `npm init` creates a `package.json` file for a regular JavaScript project (not Angular). It asks for the project name and other details.
+7. `npm init` creates a `package.json` file for a regular JavaScript project (not Angular). It asks for the project name and other details.
 
    Every package we install in the application is added to `package.json` under `dependencies`.
 
    `package-lock.json` records the exact version of every installed package, including the packages that they depend on.
 
-7. Angular CLI creates a complete Angular project, with ready-made files and folders for components, services, routing, and more.
+8. Angular CLI creates a complete Angular project, with ready-made files and folders for components, services, routing, and more.
 
-8. To install Angular CLI globally (for all projects, not for a specific project), run:
+9. To install Angular CLI globally (for all projects, not for a specific project), run:
 
    ```bash
    npm install -g @angular/cli
    ```
 
-9. To make sure it is installed, run:
+10. To make sure it is installed, run:
 
    ```bash
    ng version
    ```
 
-10. The building unit of Angular is the **component**.
+11. The building unit of Angular is the **component**.
 
 9. To run Angular commands such as `ng serve`, we must be inside the Angular application folder, not its parent folder. We can also open VS Code directly from the application folder.
 
