@@ -3,11 +3,13 @@ A framework project, on the other hand, is a **Single Page Application (SPA)**. 
 except when you use lazy loading (we will cover it later).
 
   ```bash
- Note: client side (browser html , css , js) server side (.net .. etc) communication between them via request and responce
- Note: request parts- method , url , headers (authorization , content type) , body , query parameters , route parameters 
- Note: response parts - status code , body , headers 
- Note: serverless means project without backend backend will be on firebase it will handle authuntication and all of that
- Note: framework i write my code in it and it has it's structure (it provides the main pakages that run the project) while the libraray i use it in    my code 
+      Note: client side (browser html , css , js) server side (.net .. etc) communication between them via request and responce
+      Note: request parts- method , url , headers (authorization , content type) , body , query parameters , route parameters 
+      Note: response parts - status code , body , headers 
+      Note: serverless means project without backend backend will be on firebase it will handle authuntication and all of that
+      Note: framework i write my code in it and it has it's structure (it provides the main pakages that run the project) while the libraray i use it       in my code
+      Note: Angular works in MVC architectural pattern (v) html , css  (c) controller ts , model (interfaces 3la 4kl 2l data 2li rag3ali
+      Note: if u want to work with modules then when u create a project writ ng new x --no-standalone
   ```
 3. To work with Angular, we have to install the `@angular/cli` package, which we use to create and run Angular projects. We install it with `npm` (Node Package Manager), a registry that contains all packages in all their versions.
 
@@ -75,6 +77,8 @@ except when you use lazy loading (we will cover it later).
       - `dependencies`: the packages used by the application.
       - `devDependencies`: the packages used only in development, not in production, such as the TypeScript compiler and package (the browser understands JavaScript only,
          so TypeScript must be compiled).
+      -`package-lock.json`: if i deleted then the libraries and packages will install (npm install) in the latest version :)
+      -`tsconfig`: configuration for typescript like compiler options , compiler on save (`outDir`: Specifies where the compiled JavaScript files will be saved)
       - `scripts`: shortcuts for commands. For example, we can write `npm start` instead of `ng serve`.
 
 11. `index.html`: the best practice is to keep only the `<app-root>` tag inside it.
