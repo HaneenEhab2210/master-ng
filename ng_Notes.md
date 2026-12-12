@@ -225,6 +225,8 @@ files will be saved)
 
     - **`ngModel`** (HTML -> TS -> HTML): we use it on an input that we want to link to the `.ts` file. What we type in the input (HTML -> TS) is shown again in another `<p>` or `<h1>` (TS ->       HTML).
     - To use `ngModel`, we must import `FormsModule` in the component where we use it. Practice it in the about component.
+    - another example (drop down list of categories (html)) choose -> change in ts -> appear in another html number of id of this category
+    - ngmodel makes on any input select input , input text .. if the user choose option number 2 then the value of all the selcet will be 2 
 
       ```html
       <input type="text" [(ngModel)]="userName" />
@@ -234,7 +236,28 @@ files will be saved)
       ```typescript
       userName: string = '';
       ```
+      Another example 
+      1. Create a select dropdown using *ngFor to display categories:
+      ```bash
+       <select class="form-select form-select-lg">
+       <option *ngFor="let cat of categories" [value]="cat.id">
+      {{cat.name}}
+      </option>
+      </select>
+      ```
+2. Define a variable in the TS file:
 
+```typescript
+selectedCatId: number = 0;
+```
+3. Bind ngModel to the select:
+```bash
+<select [(ngModel)]="selectedCatId">
+```
+4. Display the selected category ID:
+```bash
+<h1>{{selectedCatId}}</h1>
+```
 28. Relative paths depend on the location of the HTML file:
 
     - `app.component.html` is inside `src/app`, so `../` takes us up to `src`, and the `assets` folder is there. That's why the image showed up.
