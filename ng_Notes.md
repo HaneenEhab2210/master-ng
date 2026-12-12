@@ -10,7 +10,9 @@ except when you use lazy loading (we will cover it later).
       Note: framework i write my code in it and it has it's structure (it provides the main pakages that run the project) while the libraray i use it       in my code
       Note: Angular works in MVC architectural pattern (v) html , css  (c) controller ts , model (interfaces 3la 4kl 2l data 2li rag3ali
       Note: if u want to work with modules then when u create a project writ ng new x --no-standalone
-      Note: main.ts is the entry point  the first component that angular will start with 
+      Note: main.ts is the entry point  the first component that angular will start with
+      Note: we put in assets folder the static files like fonts or images (in src="assets/" we will write as we beside the assets due to the configurations of angular.json file 
+   
   ```
 
 ```bash
