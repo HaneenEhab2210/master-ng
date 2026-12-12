@@ -191,15 +191,20 @@ files will be saved)
       active:boolean=true;
       ```
 
-    - **Event binding**: we write `(click)="SayHelloInConsole()"` next to the button attributes, and the function is defined in the `.ts` file. We must set the button type to `type="button"`        and not `submit`, because if it is a submit button, the page reloads after the function runs, and the reload clears what was printed in the console.
+    - **Event binding**: we write `(click)="SayHelloInConsole()"` next to the button attributes, and the function is defined in the `.ts` file. We must set the button type to `type="button"`        and not `submit`, because if it is a submit button, the page reloads after the function runs, and the reload clears what was printed in the console, even if the input it's type is number it will pass as string , reference to get element instead of getelement by id ...
       
       ```html
-      <button type="button" (click)="SayHelloInConsole()">Say Hello</button>
+      <input type="number" #reff>
+      <button type="button" (click)="SayHelloInConsole(ref.value)">Say Hello</button>
+
       ```
 
       ```typescript
-      SayHelloInConsole() {
-        console.log('Hello');
+      SayHelloInConsole(ref: string) {
+        console.log(parseint(ref));
+        this.y=+ref +3;
+        this.y=Number(ref) + 3;
+
       }
       ```
 
