@@ -153,8 +153,6 @@ files will be saved)
     cd ../
     ```
 
-26. If we replace the `<router-outlet>` with the hero component, the hero component will always be displayed, and clicking on a navbar link will not change it. So we must use the `<router-outlet>` to switch between the pages.
-
 27. **Binding** means linking the HTML with the TypeScript.
 
     ### One-way binding
@@ -258,6 +256,9 @@ selectedCatId: number = 0;
 ```bash
 <h1>{{selectedCatId}}</h1>
 ```
+___________________________________________________________________________________________________________________________________________
+26. If we replace the `<router-outlet>` with the hero component, the hero component will always be displayed, and clicking on a navbar link will not change it. So we must use the `<router-outlet>` to switch between the pages.
+    
 28. Relative paths depend on the location of the HTML file:
 
     - `app.component.html` is inside `src/app`, so `../` takes us up to `src`, and the `assets` folder is there. That's why the image showed up.
