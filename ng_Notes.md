@@ -376,9 +376,7 @@ ________________________________________________________________________________
     ```
 
 # 36. Custom Directive
-
 ## Steps
-
 - Create a folder called `directives`.
 - Generate the directive: `ng g directive nameOfDirective`
 - To use it, put the selector on any tag (like a `div`) and import the directive in the component's `.ts` file.
