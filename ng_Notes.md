@@ -272,6 +272,12 @@ ________________________________________________________________________________
 29. **`*ngFor`**: we write it on the element that we want to repeat. `friends` is an array of strings in the `.ts` file. We must import `CommonModule` (in standalone components, we import `NgFor` or `CommonModule`)
     ```html
     <p *ngFor="let f of family">{{ f }}</p>
+
+       @for (item of items; track item; let i=$index) {
+    <li>{{ item }}</li>
+     }@empty{
+     <!--if array is empty-->
+    }
     ```
 
     ```typescript
@@ -307,6 +313,17 @@ ________________________________________________________________________________
     <ng-template #loginBlock>
       <p>Please log in</p>
     </ng-template>
+
+    
+    @if (score >= 90) {
+    <p>Excellent</p>
+    } @else if (score >= 50) {
+     <p>Pass</p>
+    } @else {
+     <p>Fail</p>
+    }
+ 
+
     ```
 
 31. **`ngSwitch`**: we don't have to use a `div`. We can use any HTML element (`span`, `section`, etc.), or `ng-container` if we don't want an extra element in the DOM.
@@ -317,6 +334,19 @@ ________________________________________________________________________________
       <p *ngSwitchCase="'user'">User</p>
       <p *ngSwitchDefault>Guest</p>
     </ng-container>
+
+
+    @switch (status) {
+    @case ('active') {
+    <p>User is active</p>
+    }
+    @case ('banned') {
+    <p>User is banned</p>
+    }
+    @default {
+    <p>Unknown status</p>
+    }
+    }
     ```
 
     **Note**: if it's number then write
@@ -344,6 +374,92 @@ ________________________________________________________________________________
     <!--directive-->
     <p [ngStyle]="{ 'color': isBlue ? 'blue' : '', 'font-size': big ? '24px' : '16px' }">Text</p> <!--ngstyle better bec it controls mre than css property like ngclass (more than class)-->
     ```
+
+# 36. Custom Directive
+
+## Steps
+
+- Create a folder called `directives`.
+- Generate the directive: `ng g directive nameOfDirective`
+- To use it, put the selector on any tag (like a `div`) and import the directive in the component's `.ts` file.
+
+```html
+<div appHighlight>Hello</div>
+```
+
+## How it works
+
+- When you put the directive on a tag, Angular creates an instance of the directive class (e.g. `HighlightDirective`).
+- The tag the directive is on is passed automatically to the constructor as an `ElementRef`.
+- `ElementRef` is a big object. The tag itself is inside it, and you reach it with `nativeElement`.
+- Use `.style` to change the style of the tag.
+
+```typescript
+constructor(ele: ElementRef) {
+  ele.nativeElement.style.background = 'red';
+}
+```
+
+## Using the element in other methods
+
+- Variables in the constructor are only visible inside the constructor.
+- To use the element in other methods, write `private` before it, then use it with `this.ele`.
+
+```typescript
+constructor(private ele: ElementRef) {}
+```
+
+## Events (hover)
+
+- Add two methods, `over()` and `out()`, to change the color when the mouse enters or leaves the tag.
+- Put `@HostListener` above each method so it is called when the event happens.
+
+```typescript
+@HostListener('mouseover')
+over() {
+  this.ele.nativeElement.style.background = 'grey';
+}
+
+@HostListener('mouseout')
+out() {
+  this.ele.nativeElement.style.background = 'white';
+}
+```
+
+## Passing a value to the directive
+
+### 1. Pass it to a property
+
+- Add a property in the directive class and put `@Input()` before it.
+
+```typescript
+@Input() externalColor: string = '';
+```
+
+```html
+<div appHighlight externalColor="yellow"></div>
+```
+
+### 2. Pass it to the directive itself
+
+- Use the directive selector as the input name.
+
+```html
+<div appHighlight="green"></div>
+```
+
+```typescript
+@Input('appHighlight') defaultColor: string = 'green';
+```
+
+- Then use `this.defaultColor` as the color.
+
+## Note
+
+- When the directive is used, the constructor runs first.
+- If you use `this.defaultColor` inside the constructor, the input value is not ready yet, so you get the initial value instead of the passed one.
+- Solution: coming later.
+  
 26. If we replace the `<router-outlet>` with the hero component, the hero component will always be displayed, and clicking on a navbar link will not change it. So we must use the `<router-outlet>` to switch between the pages.
 
 36. **Routing** defines a group of routes. Based on the link we click, Angular shows the matching component inside the `<router-outlet>`. The base URL is fixed, while the path beside it is dynamic.
