@@ -153,7 +153,7 @@ files will be saved)
     cd ../
     ```
 
-27. **Binding** means linking the HTML with the TypeScript.
+27. **Binding** means linking the HTML with the TypeScript.(string interpolation , property , event, class , style , ngmodel)
 
     ### One-way binding
 
@@ -179,10 +179,12 @@ files will be saved)
       `../ images to app ../ app to source`
 
 
-    - **Class binding**: we use it when we want to change the class according to a condition. (Fixed data or we can take the data from an API).
+    - **Class binding**:(Ts->html) we use it when we want to change the class according to a condition. (Fixed data or we can take the data from an API).
 
       ```html
       <div [class]="active == true ? 'bg-info' : 'bg-danger'"></div>
+
+      <div [class.d-none]="!active"></div> <!--this is better bec i only control applying or not applying this class only not all classes--!>
       ```
 
       ```typescript
@@ -256,9 +258,7 @@ selectedCatId: number = 0;
 ```bash
 <h1>{{selectedCatId}}</h1>
 ```
-___________________________________________________________________________________________________________________________________________
-26. If we replace the `<router-outlet>` with the hero component, the hero component will always be displayed, and clicking on a navbar link will not change it. So we must use the `<router-outlet>` to switch between the pages.
-    
+___________________________________________________________________________________________________________________________________________ 
 28. Relative paths depend on the location of the HTML file:
 
     - `app.component.html` is inside `src/app`, so `../` takes us up to `src`, and the `assets` folder is there. That's why the image showed up.
@@ -279,6 +279,8 @@ ________________________________________________________________________________
     ```
 
     ```typescript
+    <div *ngFor="let item of items; let i = index">
+    
     @for (item of items; track $index; let i = $index) {
      <div>{{ i }} - {{ item }}</div>
     }
@@ -294,7 +296,8 @@ ________________________________________________________________________________
 
  **Example:** items `[A, B, C]`, remove `A`:
  - `track $index` → all 3 positions look changed.
- - `track item.id` → only `A` is removed.
+ - `track item.id` → only `A` is removed. (in case the array is not static)
+ - ngfor gives us some variables not only index (index,count, first=true in the first item of the loop , last, even, odd)
 
 30. **`*ngIf`**: we write it on a tag that we want to appear only if the condition is true. If the condition is not true and we want something else to appear, we use `ng-template` (it doesn't appear unless we call its reference).
 
@@ -325,8 +328,8 @@ ________________________________________________________________________________
 33. **Directives**:
 
     - **Structural**: `for` loop, `if` condition, `switch` case (done).
-    - **Attribute**: `ngClass` and `ngStyle`.
-    - **Component**: routing.
+    - **Attribute**: `ngClass` , `ngStyle` and `ngModel`
+    - **Component**: routing / using selector  of the component in html .
 
 34. **`ngClass`** gives us the ability to apply more than one class and more than one condition. We write it as an object: each key is a class name (or more than one class), and the value is the condition. If the condition is true, the class is applied.
 
@@ -334,11 +337,14 @@ ________________________________________________________________________________
     <div [ngClass]="{ 'bg-info': active, 'text-white': active, 'bg-danger': !active }"></div>
     ```
 
-35. **`ngStyle`**: we write it as an object, where the key is the CSS property and the value is the condition result. Here we use a real color value, not a Bootstrap class.
+35. **`ngStyle`**: we write it as an object, where the key is the CSS property and the value is the condition result. Here we use a real color value, not a Bootstrap class. (remove or add css property according to a condition) 
 
     ```html
-    <p [ngStyle]="{ 'color': isBlue ? 'blue' : '', 'font-size': big ? '24px' : '16px' }">Text</p>
+    <div [style.color]="active ? 'red' : 'blue'"></div>
+    <!--directive-->
+    <p [ngStyle]="{ 'color': isBlue ? 'blue' : '', 'font-size': big ? '24px' : '16px' }">Text</p> <!--ngstyle better bec it controls mre than css property like ngclass (more than class)-->
     ```
+26. If we replace the `<router-outlet>` with the hero component, the hero component will always be displayed, and clicking on a navbar link will not change it. So we must use the `<router-outlet>` to switch between the pages.
 
 36. **Routing** defines a group of routes. Based on the link we click, Angular shows the matching component inside the `<router-outlet>`. The base URL is fixed, while the path beside it is dynamic.
 
