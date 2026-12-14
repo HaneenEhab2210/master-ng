@@ -994,7 +994,7 @@ ________________________________________________________________________________
     }
     ```
 
-65. To filter the data according to what we write in the search input, we use a **pipe**. A pipe is a class with the logic written in its `.ts` file. There are two kinds: built-in pipes and custom pipes.
+65. To filter the data according to what we write in the search input, we use a **pipe** A pipe is a class with the logic written in its `.ts` file. There are two kinds: built-in pipes and custom pipes.(pipe on values (properties) but directives on tags) 
 
     Built-in pipes, for example:
 
@@ -1003,10 +1003,10 @@ ________________________________________________________________________________
     <p>{{ price | currency : 'EGP' }}</p>
     ```
 
-66. **Custom pipe.** We generate it with the CLI (we can put it in a `pipes` folder):
+66. **Custom pipe.** We generate it with the CLI (we can put it in a `pipes` folder): (pipe if i want to make method but globally in the project not in certain component)
 
     ```bash
-    ng g pipe pipes/searchPipe --skip-tests
+    ng g pipe pipes/searchPipe --skip-tests 
     ```
 
     - `@Pipe` is the decorator, and `name` is the name that we use to call the pipe in the HTML.
@@ -1025,6 +1025,11 @@ ________________________________________________________________________________
       transform(products: ProductInterface[], value: string): ProductInterface[] {
         return products.filter(p => p.name.toLowerCase().includes(value.toLowerCase()));
       }
+    }
+
+
+    transform(value: number): number {
+    return Math.pow(value,2)
     }
     ```
 
