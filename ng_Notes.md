@@ -1028,8 +1028,8 @@ ________________________________________________________________________________
     }
 
 
-    transform(value: number): number {
-    return Math.pow(value,2)
+    transform(value: number, power:number=2): number {
+    return Math.pow(value,power)
     }
     ```
 
