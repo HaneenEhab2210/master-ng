@@ -197,6 +197,11 @@ files will be saved)
       <input type="number" #reff>
       <button type="button" (click)="SayHelloInConsole(ref.value)">Say Hello</button>
 
+      <select class="form-select" aria-label="Default select example"  [(ngModel)]="selectedCatID" (change)="FilterProducts()" >
+       <option  *ngFor="let c of categories" [value]="c.id" >{{c.name}}</option>
+       </select>
+
+      <!--(change) event it called the function everytime the value of select change 
       ```
 
       ```typescript
@@ -207,6 +212,7 @@ files will be saved)
 
       }
       ```
+      Note: difference between Onchange() hook and (change) event binding that (change) for select , input but Onchange render every time the @Input changes
 
     - **`keyup`** is a keyboard event. We pass the event from the HTML to the `.ts` file. `e.target` refers to the HTML input, so `e.target.value` gives its value, and `e.key` gives the key         that was just pressed.
 
@@ -456,7 +462,8 @@ out() {
 
 - When the directive is used, the constructor runs first.
 - If you use `this.defaultColor` inside the constructor, the input value is not ready yet, so you get the initial value instead of the passed one.
-- Solution: coming later.
+- Solution: to put this.ele.style....=this.default in the Onchanges not in constructor to be ready (bec i pass the variables via inputs)
+- the lifecycle hooks can implements in any class not in the component only (can be in the directive) 
   
 26. If we replace the `<router-outlet>` with the hero component, the hero component will always be displayed, and clicking on a navbar link will not change it. So we must use the `<router-outlet>` to switch between the pages.
 
@@ -629,6 +636,7 @@ out() {
        ```
 
 48. **From child to parent.** To send data from the child to the parent, we use `@Output()` with an `EventEmitter`.
+    in event we have to have publisher(child) (define event and when to fire) , subscriber (listen to the event) (parent)
 
     - In `child.ts`, we define a variable with the `@Output()` decorator beside it, and its type must be an event (`EventEmitter`). It sends the event from the child to the outside. `EventEmitter` is generic, so we write the type of the data it sends, and it should have an initial value (`new EventEmitter()`).
 
@@ -803,10 +811,11 @@ ________________________________________________________________________________
     - **Destroy**: the component is removed, for example when it is replaced by another component.
 
 52. Each component has life cycle functions (hooks) that we can write in its `.ts` file:
-
-    - `ngOnInit`
-    - `ngOnChanges`
+    - `constructor`: for initial values and dependency injection
+    - `ngOnInit`: runs only one when the angular initialized the component , use it to get the data from the api 
+    - `ngOnChanges`: it will be called everytime the input changes
     - `ngOnDestroy`: we use it, for example, to unsubscribe from an API or to turn off a timer, so we don't waste the memory of the application.
+    - `ngAfterviewInit`: we use it if we want to catch tag in the component after initiallizing the component 
 
 53. We don't write logic in the `constructor`. We write it in `ngOnInit`, for example:
 
