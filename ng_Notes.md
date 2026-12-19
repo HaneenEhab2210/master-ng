@@ -637,10 +637,14 @@ out() {
 
 48. **From child to parent.** To send data from the child to the parent, we use `@Output()` with an `EventEmitter`.
     in event we have to have publisher(child) (define event and when to fire) , subscriber (listen to the event) (parent)
+    from parent to child i have ngOnChanges execute everytime the input changes but i don't have func to execute everytime the @output changes 
+    u can only pass from child to parent via @output decorator but if the child changes the parent can't see anything except the initial value 
 
     - In `child.ts`, we define a variable with the `@Output()` decorator beside it, and its type must be an event (`EventEmitter`). It sends the event from the child to the outside. `EventEmitter` is generic, so we write the type of the data it sends, and it should have an initial value (`new EventEmitter()`).
 
+    
       ```typescript
+      //defime the event in the child 
       import { Component, EventEmitter, Output } from '@angular/core';
 
       export class ChildComponent {
@@ -655,6 +659,7 @@ out() {
     1. In `child.ts`, we define the output event emitter, and a function that the child HTML calls to send the emitter's value to the parent.
 
        ```typescript
+       //fire the event (every time for example the total price change ) 
        sendToParent() {
          this.ValueFromChildToParent.emit('Hello from child');
        }
